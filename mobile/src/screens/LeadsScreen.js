@@ -7,15 +7,19 @@ import {
   AppState,
   SafeAreaView,
   StatusBar,
+  Platform,
 } from 'react-native';
 import wsService from '../services/websocketService';
 import LeadCard from '../components/LeadCard';
 
 // ─── WebSocket URL Configuration ─────────────────────────────────────────────
-// Android Emulator: Use 10.0.2.2 — the emulator routes this to the host machine's localhost
-// iOS Simulator:    Use localhost (127.0.0.1)
-// Physical device:  Use your computer's local Wi-Fi IP (e.g. 192.168.1.10)
-const WS_URL = 'ws://10.0.2.2:3000';
+// Web / iOS Simulator: Use localhost
+// Android Emulator:    Use 10.0.2.2 — the emulator routes this to the host machine's localhost
+// Physical device:     Use your computer's local Wi-Fi IP (e.g. 192.168.1.10)
+const WS_URL =
+  Platform.OS === 'web' || Platform.OS === 'ios'
+    ? 'ws://localhost:3000'
+    : 'ws://10.0.2.2:3000';
 
 /**
  * LeadsScreen
